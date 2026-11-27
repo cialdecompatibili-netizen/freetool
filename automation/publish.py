@@ -38,6 +38,14 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def _site_base():
     """URL pubblico ricavato dal remote git (https://utente.github.io/repo). Vuoto se non c'e' remote."""
     try:
+        # dominio personalizzato: se c'e' il file CNAME in radice ha la precedenza
+        with open(os.path.join(REPO, "CNAME"), encoding="utf-8") as f:
+            dom = f.read().strip().splitlines()[0].strip()
+        if dom:
+            return "https://" + dom
+    except Exception:
+        pass
+    try:
         url = subprocess.check_output(["git", "-C", REPO, "remote", "get-url", "origin"],
                                       text=True, stderr=subprocess.DEVNULL).strip()
         m = re.search(r"github\.com[:/]([^/]+)/([^/]+?)(?:\.git)?$", url)
