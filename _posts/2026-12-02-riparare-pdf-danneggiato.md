@@ -27,6 +27,10 @@ Lo strumento lo stiamo aprendo a gruppi: se qualcosa non va, ti viene indicato e
 
 Riscarica il file dalla fonte originale, prova un altro lettore (browser o Adobe Reader) e controlla che le dimensioni non siano a 0 KB.
 
+## Come evitare che succeda di nuovo
+
+Prima di aprire un PDF scaricato controlla che il download sia finito, tieni una copia del file originale e, se lo invii via mail, verifica che l'allegato non sia stato troncato. Per i documenti importanti salva sempre una seconda copia in un altro posto.
+
 ## Domande frequenti
 
 ## Posso recuperare un PDF con password dimenticata?
