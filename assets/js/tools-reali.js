@@ -287,4 +287,43 @@
     };
     box.appendChild(ta); box.appendChild(go); box.appendChild(out); box.appendChild(h('p', 'ft-note', t.note));
   };
+
+  /* ============================== RIASSUMI TESTO (estrattivo, nel browser) ============================== */
+  var TR = {
+    it: { ph: 'Incolla qui il testo da riassumere', n: 'Frasi nel riassunto', go: 'Riassumi', cp: 'Copia', ok: 'Copiato', short: 'Il testo e\' troppo corto: scrivi almeno 3 frasi.', st: '%a parole -> %b parole', note: 'Il riassunto sceglie le frasi piu\' importanti del tuo testo. Il testo non esce dal dispositivo.' },
+    en: { ph: 'Paste the text to summarize', n: 'Sentences in summary', go: 'Summarize', cp: 'Copy', ok: 'Copied', short: 'The text is too short: write at least 3 sentences.', st: '%a words -> %b words', note: 'The summary picks the most important sentences of your text. Your text never leaves your device.' }
+  };
+  var STOP = /^(the|and|for|that|with|this|from|are|was|were|has|have|had|not|but|you|your|they|their|will|would|can|una|uno|che|per|con|del|della|dei|delle|degli|dal|dalla|nel|nella|sono|come|anche|alla|alle|gli|non|piu|più|ma|se|si|le|la|il|lo|un|di|da|in|su|a|e|i|o|è|al|ai|ha|ho|ci|mi|ti|li|ne|loro|essere|stato|questa|questo|quello|quella)$/;
+  R['riassumi-testo'] = function (box, L) {
+    var t = TR[L] || TR.it;
+    box.className = 'ft-real';
+    var ta = h('textarea', 'ft-url ft-ta'); ta.rows = 8; ta.placeholder = t.ph;
+    var lab = h('label', '', t.n + ': <strong>3</strong>');
+    var rg = h('input'); rg.type = 'range'; rg.min = 1; rg.max = 10; rg.value = 3;
+    rg.oninput = function () { lab.querySelector('strong').textContent = rg.value; };
+    lab.appendChild(rg);
+    var go = h('button', 'ft-btn', t.go); go.type = 'button'; var out = h('div', 'ft-out', ''); out.setAttribute('aria-live', 'polite');
+    go.onclick = function () {
+      var s = ta.value.trim(); if (!s) { ta.focus(); return; }
+      var fr = s.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [];
+      fr = fr.map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 15; });
+      if (fr.length < 3) { out.innerHTML = '<p class="ft-err">' + t.short + '</p>'; return; }
+      var fq = {};
+      s.toLowerCase().split(/[^a-z\u00e0-\u00f9]+/).forEach(function (w) { if (w.length > 2 && !STOP.test(w)) fq[w] = (fq[w] || 0) + 1; });
+      var sc = fr.map(function (x, i) {
+        var ws = x.toLowerCase().split(/[^a-z\u00e0-\u00f9]+/).filter(function (w) { return w.length > 2 && !STOP.test(w); });
+        var p = 0; ws.forEach(function (w) { p += fq[w] || 0; });
+        return { i: i, p: ws.length ? p / Math.pow(ws.length, 0.7) * (i === 0 ? 1.3 : 1) : 0 };
+      });
+      var n = Math.min(parseInt(rg.value, 10), fr.length - 1 || 1);
+      var pick = sc.slice().sort(function (a, b) { return b.p - a.p; }).slice(0, n).sort(function (a, b) { return a.i - b.i; });
+      var res = pick.map(function (x) { return fr[x.i]; }).join(' ');
+      var wa = s.split(/\s+/).length, wb = res.split(/\s+/).length;
+      out.innerHTML = '<p class="ft-note">' + t.st.replace('%a', wa).replace('%b', wb) + '</p><div class="ft-verd lo" style="font-weight:400">' + esc(res) + '</div>';
+      var cb = h('button', 'ft-btn sm', t.cp); cb.type = 'button';
+      cb.onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(res).then(function () { cb.textContent = t.ok; }); };
+      out.appendChild(cb);
+    };
+    box.appendChild(ta); box.appendChild(lab); box.appendChild(go); box.appendChild(out); box.appendChild(h('p', 'ft-note', t.note));
+  };
 })();

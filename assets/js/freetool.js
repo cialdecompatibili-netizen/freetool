@@ -10,7 +10,7 @@
   var TOOL = app.getAttribute('data-tool') || '';
   var BASE = (app.getAttribute('data-base') || '').replace(/\/+$/, '');
   var ENDPOINT = app.getAttribute('data-endpoint') || '';
-  var REALI = ['aggiungi-giorni', 'calcola-carburante', 'verifica-sms-truffa'];
+  var REALI = ['aggiungi-giorni', 'calcola-carburante', 'verifica-sms-truffa', 'apri-p7m', 'webp-in-jpg', 'riassumi-testo'];
   var T0 = Date.now();
 
   var TX = {
@@ -25,7 +25,8 @@
       errEmail: 'Inserisci un\'email valida.', errNet: 'Invio non riuscito. Riprova tra poco.', errOff: 'Registrazione non ancora attiva.', invio: 'Invio in corso...',
       sc: 'Strumenti online gratuiti', f1: 'Gratis per iniziare', f2: 'Nessuna installazione', f3: 'I tuoi file restano tuoi',
       f1t: 'Usa gli strumenti ogni giorno senza pagare.', f2t: 'Funziona nel browser, da computer e telefono.', f3t: 'Non carichiamo i tuoi file in questa fase.',
-      manca: 'Ti manca uno strumento? Dicci quale', manca2: 'Scrivici'
+      manca: 'Ti manca uno strumento? Dicci quale', manca2: 'Scrivici',
+      probT: 'C\'e\' un problema', probP: 'Non siamo riusciti a completare l\'operazione. Clicca su Contatta l\'assistenza: ti aiutiamo noi.', probB: 'Contatta l\'assistenza'
     },
     en: {
       h1: 'Every tool you need, for free', sub: 'Pick a category and use the tools for free. More categories coming soon.', nstr: 'tools', homeL: 'Home',
@@ -38,7 +39,8 @@
       errEmail: 'Please enter a valid email.', errNet: 'Could not send. Please try again shortly.', errOff: 'Sign-up is not active yet.', invio: 'Sending...',
       sc: 'Free online tools', f1: 'Free to start', f2: 'No installation', f3: 'Your files stay yours',
       f1t: 'Use the tools every day without paying.', f2t: 'Works in your browser, on computer and phone.', f3t: 'We do not upload your files at this stage.',
-      manca: 'Missing a tool? Tell us which one', manca2: 'Write to us'
+      manca: 'Missing a tool? Tell us which one', manca2: 'Write to us',
+      probT: 'There is a problem', probP: 'We could not complete the operation. Click Contact support and we will help you.', probB: 'Contact support'
     }
   };
   var tx = TX[L];
@@ -202,15 +204,15 @@
     if (REALI.indexOf(TOOL) > -1) {
       var rb = h('div', 'ft-real'); box.appendChild(rb);
       var run = function () { if (window.FTReal && window.FTReal[TOOL]) window.FTReal[TOOL](rb, L); };
-      if (window.FTReal) run(); else { var sc = document.createElement('script'); sc.src = BASE + '/assets/js/tools-reali.js?v=1'; sc.onload = run; document.head.appendChild(sc); }
+      if (window.FTReal) run(); else { var sc = document.createElement('script'); sc.src = BASE + '/assets/js/tools-reali.js?v=2'; sc.onload = run; document.head.appendChild(sc); }
       return;
     }
     var drop = h('div', 'ft-drop'); box.appendChild(drop);
     var picked = '';
     function prosegui(riep) {
       picked = riep;
-      var em = saved();
-      if (em) { fatto(em, riep, true); } else { modale(); }
+      var stato = h('div', 'ft-stato', '<h2>' + tx.probT + '</h2><p>' + tx.probP + '</p><a class="ft-btn" href="' + contactUrl() + '?strumento=' + encodeURIComponent(t.id) + '">' + tx.probB + '</a>');
+      drop.replaceWith(stato);
     }
     if (t.input === 'url' || t.input === 'testo') {
       var inp = t.input === 'url' ? h('input', 'ft-url') : h('textarea', 'ft-url ft-ta');
