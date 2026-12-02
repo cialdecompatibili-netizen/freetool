@@ -4,7 +4,7 @@ title: "Contact"
 ref: contatti
 lang: en
 locale: en
-tr: tradotto
+tr: da_aggiornare
 tr_hash: e563ea
 permalink: /en/contact/
 ---

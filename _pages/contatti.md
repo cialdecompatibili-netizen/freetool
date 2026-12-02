@@ -69,6 +69,7 @@ permalink: /contatti/
   <div class="cf-campo">
     <label for="cf-msg">Cosa cerchi?</label>
     <textarea id="cf-msg" name="messaggio" rows="5" maxlength="3000" required placeholder="Scrivici la tua richiesta."></textarea>
+<script>(function(){try{var s=new URLSearchParams(location.search).get('strumento');if(s){var m=document.getElementById('cf-msg');if(m&&!m.value)m.value='Problema con lo strumento: '+s.replace(/[^a-z0-9-]/gi,'').slice(0,60)+'\n';}}catch(e){}})();</script>
   </div>
   <div style="position:absolute;left:-9999px;height:0;overflow:hidden" aria-hidden="true">
     <label for="cf-web">Non compilare</label>
