@@ -25,7 +25,7 @@ Il calcolo avviene nel browser, in tempo reale mentre scrivi.
 
 ## Dove trovare il consumo della tua auto
 
-Se non conosci il consumo medio, puoi calcolarlo dividendo i chilometri percorsi tra due pieni per i litri effettivamente riempiti, moltiplicato per 100. In alternativa, i valori dichiarati dal costruttore sono un'approssimazione utile per un primo calcolo.
+Se non conosci il consumo medio, puoi calcolarlo dividendo i litri messi nel pieno per i chilometri percorsi dal pieno precedente e moltiplicando per 100 (esempio: 40 litri su 600 km sono circa 6,7 l/100 km). In alternativa, i valori dichiarati dal costruttore sono un'approssimazione utile per un primo calcolo.
 
 ## Utile anche per confrontare auto diverse
 

@@ -73,6 +73,7 @@ permalink: /en/contact/
   <div class="cf-campo">
     <label for="cf-msg">What are you looking for?</label>
     <textarea id="cf-msg" name="messaggio" rows="5" maxlength="3000" required placeholder="Write your request here."></textarea>
+<script>(function(){try{var s=new URLSearchParams(location.search).get('strumento');if(s){var m=document.getElementById('cf-msg');if(m&&!m.value)m.value='Problem with tool: '+s.replace(/[^a-z0-9-]/gi,'').slice(0,60)+'\n';}}catch(e){}})();</script>
   </div>
   <div style="position:absolute;left:-9999px;height:0;overflow:hidden" aria-hidden="true">
     <label for="cf-web">Do not fill in</label>
