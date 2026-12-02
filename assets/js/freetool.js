@@ -10,6 +10,7 @@
   var TOOL = app.getAttribute('data-tool') || '';
   var BASE = (app.getAttribute('data-base') || '').replace(/\/+$/, '');
   var ENDPOINT = app.getAttribute('data-endpoint') || '';
+  var REALI = ['aggiungi-giorni', 'calcola-carburante', 'verifica-sms-truffa'];
   var T0 = Date.now();
 
   var TX = {
@@ -198,6 +199,12 @@
     box.innerHTML = '<span class="ft-ico big" style="background:' + c.colore + '">' + t.ico + '</span><h1>' + esc(t[L][0]) + '</h1><p>' + esc(t[L][1]) + '</p>';
     app.appendChild(bc); app.appendChild(box);
 
+    if (REALI.indexOf(TOOL) > -1) {
+      var rb = h('div', 'ft-real'); box.appendChild(rb);
+      var run = function () { if (window.FTReal && window.FTReal[TOOL]) window.FTReal[TOOL](rb, L); };
+      if (window.FTReal) run(); else { var sc = document.createElement('script'); sc.src = BASE + '/assets/js/tools-reali.js?v=1'; sc.onload = run; document.head.appendChild(sc); }
+      return;
+    }
     var drop = h('div', 'ft-drop'); box.appendChild(drop);
     var picked = '';
     function prosegui(riep) {
